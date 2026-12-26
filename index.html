@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Fero güncellemesi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Fero için Türkçe, oyun gibi bir doğum günü sürprizi. Sahte bir telefon güncellemesi yüklenir, yüzde 99'da takılır, sonunda pasta mumu üflenir ve konfeti patlar.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* tek ekran, ortada sırayla açılan sahneler */
+:root{color-scheme:dark;--bg:#1d1446;--card:#2b1f63;--fg:#fff6e9;--mute:#b9adea;--pink:#ff6fae;--yellow:#ffd84d;--mint:#5ef2c1}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:500 16px/1.5 Nunito,sans-serif}
+main{min-height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{width:100%;max-width:380px;text-align:center}
+h1{font:800 34px/1.15 "Baloo 2",sans-serif;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 16px}.mute{color:var(--mute)}
+ul{background:var(--card);border-radius:18px;padding:16px 16px 16px 34px;text-align:left;margin:0 0 20px}
+li+li{margin-top:8px}
+button{font:800 18px Nunito,sans-serif;border:0;border-radius:99px;padding:14px 26px;cursor:pointer;background:var(--yellow);color:#1d1446;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button.ghost{background:transparent;color:var(--mute);font-size:14px;margin-top:10px}
+.bar{height:22px;background:var(--card);border-radius:99px;overflow:hidden;margin:20px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .25s}
+#pct{font:800 54px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.cake{font-size:110px;line-height:1.2;background:none;padding:0}
+body{background:linear-gradient(160deg,#1d1446,#4a1d6b,#16305e,#1d1446) fixed;background-size:300% 300%;animation:sky 12s ease infinite}
+@keyframes sky{50%{background-position:100% 100%}}
+main{position:relative;z-index:1}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#bg span{position:absolute;top:100%;opacity:.6;animation:up linear infinite}
+@keyframes up{to{transform:translate(var(--dx),-125vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){body,#bg span{animation:none}#bg{display:none}}
+canvas{z-index:2;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.shake{animation:s .2s}@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.bar i{transition:none}}
+</style>
+<main>
+<section id="a">
+<p class="mute">⚙️ Sistem bildirimi</p>
+<h1>Fero için yeni sürüm hazır</h1>
+<ul>
+<li>Yaş numarası 1 artırıldı (geri alınamaz)</li>
+<li>Tatlılık kapasitesi yükseltildi ✨</li>
+<li>"5 dakikaya çıkıyorum" hatası… hâlâ çözülemedi</li>
+<li>Pasta için ek mide alanı açıldı</li>
+</ul>
+<button id="go">Şimdi güncelle</button><br>
+<button class="ghost" id="later">Daha sonra</button>
+</section>
+<section id="b" hidden>
+<h1>Fero güncelleniyor</h1>
+<div id="pct">0%</div>
+<div class="bar"><i id="fill"></i></div>
+<p class="mute" id="step" aria-live="polite">Hazırlanıyor…</p>
+<button id="push" hidden>İttir! 💪</button>
+</section>
+<section id="c" hidden>
+<h1>Son adım: dilek tut</h1>
+<p>Sonra mumu söndürmek için pastaya dokun.</p>
+<button class="cake" id="cake" aria-label="Mumu söndür">🎂</button>
+</section>
+<section id="d" hidden>
+<h1>İyi ki doğdun Fero! 🥳</h1>
+<p>Güncelleme başarılı. Yeni sürümde de eskisi kadar kafadan kontaksın, çok şükür.</p>
+<ul>
+<li><b>İade:</b> Bu arkadaşlığın iade süresi dolmuştur.</li>
+<li><b>Garanti:</b> Ömür boyu yanındayım.</li>
+<li><b>Ücret:</b> Bana bir dilim pasta. İki de olur.</li>
+</ul>
+<p class="mute">İyi ki varsın 💛</p>
+<button id="again">Bir daha kutla 🎉</button>
+</section>
+</main>
+<div id="bg" aria-hidden="true"></div>
+<canvas id="fx"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const icons=['🎈','🎈','✨','🎂','💛','🎉','⭐'];
+for(let i=0;i<22;i++){const s=document.createElement('span'),d=7+Math.random()*9;s.textContent=icons[i%icons.length];s.style.cssText='left:'+Math.random()*95+'%;font-size:'+(18+Math.random()*30)+'px;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s;--dx:'+(Math.random()*120-60)+'px;--r:'+(Math.random()*60-30)+'deg';$('bg').appendChild(s)}
+const show=id=>['a','b','c','d'].forEach(s=>$(s).hidden=s!==id);
+const no=['Daha sonra mı? Yaş beklemez.','Emin misin Fero?','Bu buton bozuk 🙃','Tamam, aynı şey: güncelle'];
+let n=0;
+$('later').onclick=()=>{ if(n>=no.length-1){start();return} $('later').textContent=no[n++]; $('go').style.transform='scale('+(1+n*.1)+')'; };
+$('go').onclick=start;
+const set=(v,t)=>{$('pct').textContent=v+'%';$('fill').style.width=v+'%';if(t)$('step').textContent=t};
+function start(){
+ show('b');let v=0;set(0,'Hazırlanıyor…');$('push').hidden=true;
+ const msg={12:'Eski yaş siliniyor…',30:'Bahaneler yedekleniyor…',51:'Kahkaha sesi yükseltiliyor…',72:'Dedikodu deposu boşaltılamadı, atlanıyor…',90:'Pasta aranıyor…'};
+ const t=setInterval(()=>{v+=3;set(Math.min(v,99),msg[v]);if(v>=99){clearInterval(t);set(99,"%99'da takıldı. Klasik. Fero'yu ittirmen lazım.");$('push').hidden=false}},180);
+}
+let k=0;
+$('push').onclick=()=>{
+ k++;const b=$('b');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+ const m=['Biraz daha!','Kımıldadı sanki…','Fero direniyor 😤','SON BİR KEZ!'];
+ if(k<=m.length){$('step').textContent=m[k-1];return}
+ k=0;set(100,'Oldu!');$('push').hidden=true;setTimeout(()=>show('c'),700);
+};
+$('cake').onclick=()=>{show('d');boom()};
+$('again').onclick=boom;
+function boom(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const col=['#ff6fae','#ffd84d','#5ef2c1','#fff6e9'];
+ const p=Array.from({length:160},(_,i)=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*15-3,c:col[i%4]}));
+ let f=0;(function d(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.vx*=.99;x.fillStyle=q.c;x.fillRect(q.x,q.y,8,12)});if(++f<140)requestAnimationFrame(d);else x.clearRect(0,0,c.width,c.height)})();
+}
+</script>
+
+</html>
